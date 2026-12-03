@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>临高 1628：百仞企划 — 临高启明同人轻量模拟经营</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部执委会抬头栏 -->
+    <header class="topbar paper-card">
+      <div class="brand-group">
+        <div class="brand-emblem">
+          <img src="assets/icons/town-harbour.svg" alt="博铺港徽记" />
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>临高 1628：百仞企划</h1>
+            <span class="tag-pill tag-era">崇祯元年 · 临高立足期</span>
+          </div>
+          <p class="brand-sub" id="date-subtitle">崇祯元年九月 · 第 1 / 36 月（距海盗夜袭尚余 11 月）</p>
+        </div>
+      </div>
+
+      <div class="status-pills">
+        <div class="meta-pill" id="weather-pill" title="季节与海南天气影响农渔产出">
+          <img id="season-icon" src="assets/icons/season-autumn.svg" alt="季节" />
+          <img id="weather-icon" src="assets/icons/weather-clear.svg" alt="天气" />
+          <span id="weather-text">秋 · 晴朗（农渔 100%）</span>
+        </div>
+        <div class="meta-pill self-pill" id="self-pill" title="建成硫酸厂、车床坊与蒸汽动力站可彻底消除旧时空配件消耗">
+          <img src="assets/icons/sparkle.svg" alt="工业自持" />
+          <span id="self-text">旧时空月耗 -4</span>
+        </div>
+      </div>
+
+      <div class="toolbar-btns">
+        <button class="icon-btn" id="btn-guide" type="button" title="企划指南">
+          <img src="assets/icons/guide.svg" alt="" />
+          <span>指南</span>
+        </button>
+        <button class="icon-btn" id="btn-ai-settings" type="button" title="AI 主编设置（可选）">
+          <img src="assets/icons/tune.svg" alt="" />
+          <span>AI 主编</span>
+          <span class="ai-dot" id="ai-status-dot" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn" id="btn-sound" type="button" title="切换微音效">
+          <img id="sound-icon" src="assets/icons/sound-on.svg" alt="音效" />
+        </button>
+        <button class="icon-btn danger-soft" id="btn-reset" type="button" title="重新开局">
+          <img src="assets/icons/undo.svg" alt="" />
+          <span>重开</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 账本与状态条 -->
+    <section class="stats-strip" aria-label="企划院核心账本">
+      <div class="stat-card paper-card" id="card-pop">
+        <div class="stat-head">
+          <img src="assets/icons/stats-people.svg" alt="" />
+          <span class="stat-label">归化民人力</span>
+        </div>
+        <div class="stat-main">
+          <strong class="stat-val" id="val-pop">32</strong>
+          <span class="stat-delta" id="delta-pop">+2/月</span>
+        </div>
+        <div class="stat-sub" id="sub-pop">闲置 0 · 卫生容限 59</div>
+      </div>
+
+      <div class="stat-card paper-card" id="card-food">
+        <div class="stat-head">
+          <img src="assets/icons/field.svg" alt="" />
+          <span class="stat-label">粮食库存</span>
+        </div>
+        <div class="stat-main">
+          <strong class="stat-val" id="val-food">130</strong>
+          <span class="stat-delta" id="delta-food">-5/月</span>
+        </div>
+        <div class="stat-sub" id="sub-food">本月人粮消耗 47</div>
+      </div>
+
+      <div class="stat-card paper-card" id="card-mat">
+        <div class="stat-head">
+          <img src="assets/icons/dig.svg" alt="" />
+          <span class="stat-label">煤铁建材</span>
+        </div>
+        <div class="stat-main">
+          <strong class="stat-val" id="val-mat">85</strong>
+          <span class="stat-delta" id="delta-mat">+16/月</span>
+        </div>
+        <div class="stat-sub" id="sub-mat">化工占用 4 · 净产出</div>
+      </div>
+
+      <div class="stat-card paper-card" id="card-ind">
+        <div class="stat-head">
+          <img src="assets/icons/windmill.svg" alt="" />
+          <span class="stat-label">工业产值</span>
+        </div>
+        <div class="stat-main">
+          <strong class="stat-val" id="val-ind">20</strong>
+          <span class="stat-delta" id="delta-ind">+8/月</span>
+        </div>
+        <div class="stat-sub" id="sub-ind">效率倍率 100%</div>
+      </div>
+
+      <div class="stat-card paper-card" id="card-legacy">
+        <div class="stat-head">
+          <img src="assets/icons/sparkle.svg" alt="" />
+          <span class="stat-label">旧时空库存</span>
+        </div>
+        <div class="stat-main">
+          <strong class="stat-val" id="val-legacy">100</strong>
+          <span class="stat-delta" id="delta-legacy">-4/月</span>
+        </div>
+        <div class="stat-sub" id="sub-legacy">替代进度 0 / 3 阶</div>
+      </div>
+
+      <div class="stat-card paper-card gov-card" id="card-gov">
+        <div class="gov-row">
+          <span class="gov-name"><img src="assets/icons/heart.svg" alt="" />民心</span>
+          <div class="mini-bar"><div class="mini-fill fill-morale" id="bar-morale"></div></div>
+          <strong class="gov-num" id="val-morale">65</strong>
+        </div>
+        <div class="gov-row">
+          <span class="gov-name"><img src="assets/icons/coffee.svg" alt="" />元老</span>
+          <div class="mini-bar"><div class="mini-fill fill-senate" id="bar-senate"></div></div>
+          <strong class="gov-num" id="val-senate">70</strong>
+        </div>
+        <div class="gov-row">
+          <span class="gov-name"><img src="assets/icons/tower.svg" alt="" />防务</span>
+          <div class="mini-bar"><div class="mini-fill fill-def" id="bar-defense"></div></div>
+          <strong class="gov-num" id="val-defense">14</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互动手绘沙盘：百仞滩与博铺港 -->
+    <section class="diorama-panel paper-card" aria-label="百仞滩与博铺港沙盘">
+      <div class="diorama-header">
+        <div class="diorama-title">
+          <img src="assets/icons/island.svg" alt="" />
+          <span>百仞滩 — 博铺港建设实景图</span>
+          <small>点击空地可快捷兴建或定位对应基建项目</small>
+        </div>
+        <div class="diorama-badges">
+          <span class="d-badge" id="badge-sanitation">卫生：良</span>
+          <span class="d-badge" id="badge-milestone">第12月大考要求：战备 35</span>
+        </div>
+      </div>
+
+      <div class="diorama-stage" id="diorama-stage">
+        <!-- 地形图层 -->
+        <div class="layer-sky" id="diorama-sky">
+          <div class="sky-weather-float">
+            <img id="diorama-weather-img" src="assets/icons/weather-clear.svg" alt="" />
+          </div>
+          <span class="map-label label-hill">马袅 · 百仞丘陵</span>
+        </div>
+        <div class="layer-hills"></div>
+        <div class="layer-plain">
+          <div class="wenlan-river"></div>
+          <span class="map-label label-river">文澜江</span>
+          <span class="map-label label-town">百仞总营区</span>
+        </div>
+        <div class="layer-beach">
+          <span class="map-label label-beach">博铺湾</span>
+        </div>
+        <div class="layer-sea">
+          <div class="sea-foam"></div>
+          <span class="map-label label-sea">北部湾航道</span>
+        </div>
+
+        <!-- 装饰树林与聚落集群（随人口动态演进） -->
+        <div class="diorama-scenery" id="diorama-scenery"></div>
+        <!-- 10个建筑地块插槽 -->
+        <div class="diorama-plots" id="diorama-plots"></div>
+      </div>
+    </section>
+
+    <!-- 主工作区：左列人力与批复，右列基建与报纸 -->
+    <main class="workspace-grid">
+      <div class="col-left">
+        <section class="panel-block paper-card">
+          <div class="panel-head">
+            <div>
+              <h2>企划人力调度</h2>
+              <p class="panel-hint">将归化民分配到各口部门，所有产出预测实时联动</p>
+            </div>
+            <div class="idle-badge" id="idle-badge">待命闲置：0 人</div>
+          </div>
+
+          <div class="sector-list" id="sector-list"></div>
+
+          <div class="actions-block">
+            <div class="actions-title">执委会临时指令（每项每月限用一次）</div>
+            <div class="actions-grid" id="exec-actions"></div>
+          </div>
+
+          <div class="turn-footer">
+            <div class="turn-summary" id="turn-summary">
+              下月预计：粮食 <b id="proj-food">-5</b> · 煤铁 <b id="proj-mat">+16</b> · 工业 <b id="proj-ind">+8</b> · 旧库存 <b id="proj-legacy">-4</b>
+            </div>
+            <button class="btn-end-turn" id="btn-end-turn" type="button">
+              <img src="assets/icons/stamp.svg" alt="" />
+              <span>盖章批复 · 结算本月</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-right">
+        <section class="panel-block paper-card">
+          <div class="panel-head">
+            <div>
+              <h2>工业基建与科技企划</h2>
+              <p class="panel-hint">优先补齐「工业替代」三阶项目，摆脱旧时空配件依赖</p>
+            </div>
+            <div class="filter-tabs" id="building-filters" role="tablist">
+              <button type="button" class="filter-tab active" data-filter="all">全部</button>
+              <button type="button" class="filter-tab" data-filter="ready">可建</button>
+              <button type="button" class="filter-tab" data-filter="todo">未建</button>
+              <button type="button" class="filter-tab" data-filter="done">已竣工</button>
+            </div>
+          </div>
+
+          <div class="buildings-list" id="buildings-list"></div>
+        </section>
+
+        <section class="newspaper-card paper-card" aria-label="临高时报简报">
+          <div class="newspaper-masthead">
+            <img src="assets/icons/postcard.svg" alt="" />
+            <span>《临高时报》· 企划简报</span>
+            <small id="news-issue">第 1 期</small>
+          </div>
+          <ul class="news-feed" id="news-feed"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 弹窗 1：执委会月度公文批示 -->
+  <div class="modal-backdrop hidden" id="modal-event" role="dialog" aria-modal="true" aria-labelledby="event-title">
+    <div class="decree-paper">
+      <div class="decree-top">
+        <span class="decree-dept" id="event-dept">澳宋元老院执委会 · 急件</span>
+        <span class="decree-source hidden" id="event-ai-badge">AI 主编实况拟稿</span>
+      </div>
+      <h3 class="decree-title" id="event-title">公文标题</h3>
+      <p class="decree-body" id="event-body"></p>
+      <div class="decree-choices" id="event-choices"></div>
+      <div class="stamp-overlay hidden" id="stamp-overlay">
+        <div class="crimson-seal">准</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：新手指南 -->
+  <div class="modal-backdrop hidden" id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-card paper-card">
+      <div class="modal-header">
+        <h3 id="guide-title">临高 1628：百仞企划 · 执政手册</h3>
+        <button type="button" class="close-btn" data-close="modal-guide" aria-label="关闭">
+          <img src="assets/icons/close.svg" alt="关闭" />
+        </button>
+      </div>
+      <div class="modal-body guide-content">
+        <div class="guide-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>保粮食、稳卫生、攒工业</strong>
+            <p>每月调配归化民到五大部门。人口增长超过「卫生容限」会引发疫病风险；<code>机械化工</code> 每人每回合会消耗 1 单位煤铁建材来生产工业产值。</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>在旧时空库存耗尽前实现工业自持</strong>
+            <p>开局自带 100 单位旧时空机械/药品库存，每月固定消耗 4 单位。依次建成 <strong>马袅土法硫酸厂</strong>（-1）、<strong>文澜河机械车床坊</strong>（-1）、<strong>百仞蒸汽动力站</strong>（-2），即可达成「工业自持」。</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>熬过三大历史节点大考</strong>
+            <p>第 12 月<strong>博铺海盗夜袭</strong>（建议战备 ≥ 35）、第 24 月<strong>澄迈乡绅水师试探</strong>（建议战备 ≥ 70）、第 36 月<strong>1631 临高工业立足大考</strong>（建议战备 ≥ 100 并实现工业自持）。</p>
+          </div>
+        </div>
+        <div class="guide-tip">
+          任一关键指标崩溃（断粮引发大饥荒失控、旧时空库存归零且尚未自持、民心归零哗变、元老满意度归零被弹劾）将立即结束执政。
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" data-close="modal-guide">明白，开始调度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：AI 主编设置（可选） -->
+  <div class="modal-backdrop hidden" id="modal-ai" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+    <div class="modal-card paper-card">
+      <div class="modal-header">
+        <h3 id="ai-title">《临高时报》AI 秘书与动态公文</h3>
+        <button type="button" class="close-btn" data-close="modal-ai" aria-label="关闭">
+          <img src="assets/icons/close.svg" alt="关闭" />
+        </button>
+      </div>
+      <div class="modal-body ai-form">
+        <p class="ai-explain">
+          默认离线模式已内置完整事件库与模拟数值，无需任何配置即可游玩。若填入 OpenAI 兼容接口（仅保存在本地浏览器 <code>localStorage</code>），每 2 个月会有约半数公文由 AI 根据你当前账本与已建设施现场生成，所有数值增减仍由游戏引擎严格校验与限幅。
+        </p>
+        <label class="toggle-row">
+          <input type="checkbox" id="ai-enabled" />
+          <span>启用 AI 动态公文生成</span>
+        </label>
+        <label class="field-row">
+          <span>API Base URL</span>
+          <input type="text" id="ai-base-url" placeholder="https://api.openai.com/v1" />
+        </label>
+        <label class="field-row">
+          <span>模型名称 (Model)</span>
+          <input type="text" id="ai-model" placeholder="gpt-4o-mini" />
+        </label>
+        <label class="field-row">
+          <span>API Key</span>
+          <input type="password" id="ai-api-key" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <div class="ai-test-msg" id="ai-test-msg"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-ai-test">测试连通性</button>
+        <button type="button" class="btn-primary" id="btn-ai-save">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 4：结局结算 -->
+  <div class="modal-backdrop hidden" id="modal-ending" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+    <div class="modal-card paper-card ending-card">
+      <div class="ending-badge" id="ending-badge">澳宋元老院通令</div>
+      <h3 id="ending-title">结局标题</h3>
+      <p class="ending-desc" id="ending-desc"></p>
+      <div class="ending-stats" id="ending-stats"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary hidden" id="btn-continue-endless">继续无尽种田</button>
+        <button type="button" class="btn-primary" id="btn-ending-restart">再开一局（1628年9月）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
